@@ -195,11 +195,17 @@ CREATE TABLE region(
 INSERT INTO region(name) VALUES('Default')
 
 CREATE TABLE predication(
+
 	id uniqueidentifier DEFAULT newsequentialid() NOT NULL,
+
 	region uniqueidentifier NOT NULL,
+
 	term int NOT NULL,
+
 	CONSTRAINT predication_pk PRIMARY KEY(id),
+
 	CONSTRAINT predication_region_fk FOREIGN KEY(region) REFERENCES region(id)
+
 );
 
 CREATE TABLE delivery_price(
